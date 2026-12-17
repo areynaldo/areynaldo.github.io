@@ -131,7 +131,7 @@ main :: proc() {
 		source: `package main
 import "core:fmt"
 
-double :: proc(x: int) -> int {
+twice :: proc(x: int) -> int {
     return x * 2
 }
 
@@ -140,8 +140,8 @@ add :: proc(a: int, b: int) -> int {
 }
 
 main :: proc() {
-    a := add(double(add(1, 2)), 3)
-    fmt.println(double(a), a + double(1))
+    a := add(twice(add(1, 2)), 3)
+    fmt.println(twice(a), a + twice(1))
 }`,
 	},
 ];

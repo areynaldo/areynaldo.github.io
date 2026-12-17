@@ -106,7 +106,7 @@
 
     // ---- converting ----
     let currentFrom = "odin";
-    const run = (text, source, target) => func.convert(text, source, target === OUT_C ? "c" : target);
+    const run = (text, source, target) => func.convert(text, source, target === OUT_C ? "c89" : target);
 
     const numbers = (element, count, bad = new Set()) => {
       let html = "";
