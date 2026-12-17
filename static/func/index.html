@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>funC playground — areynaldo</title>
+  <meta name="description" content="funC stores a program as a tree. Write it in one syntax, read it in another, or compile it to C89. Runs in your browser.">
+  <link rel="canonical" href="https://areynaldo.com/func/">
+  <style>
+    :root { --line: #000; --soft: #f4f4f4; --bad: #b00020; }
+    * { box-sizing: border-box; }
+    body { font-family: Georgia, serif; font-size: 16px; line-height: 1.5; margin: 0; padding: 1rem; }
+    h1, label, select, button, nav, .status { font-family: system-ui, sans-serif; }
+    a { color: inherit; }
+    a:hover { color: #fff; background: #000; }
+    header { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; align-items: baseline; margin-bottom: 0.75rem; }
+    h1 { font-size: 1.25rem; font-weight: 600; margin: 0; }
+    header p { margin: 0; flex: 1 1 18rem; }
+    nav { display: flex; gap: 1rem; margin-left: auto; font-size: 0.9rem; }
+
+    .bar { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; margin-bottom: 0.5rem; font-size: 0.9rem; }
+    .bar .grow { flex: 1; }
+    select, button { font-size: 0.9rem; padding: 0.15rem 0.4rem; border: 1px solid var(--line); background: #fff; color: #000; border-radius: 0; }
+    button { cursor: pointer; }
+    button:hover { background: #000; color: #fff; }
+
+    .panes { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    @media (max-width: 800px) { .panes { grid-template-columns: 1fr; } }
+    .pane { border: 1px solid var(--line); display: flex; flex-direction: column; min-width: 0; }
+    .pane > .head { display: flex; align-items: center; gap: 0.5rem; padding: 0.3rem 0.5rem; border-bottom: 1px solid var(--line); background: var(--soft); font-size: 0.9rem; }
+    .pane > .head .title { font-weight: 600; }
+    .code { display: flex; height: min(62vh, 34rem); min-height: 16rem; overflow: hidden; font: 14px/1.5 ui-monospace, Menlo, Consolas, monospace; }
+    .gutter { flex: none; min-width: 3em; padding: 0.5rem 0.5rem 0.5rem 0.25rem; text-align: right; color: #888; background: var(--soft); border-right: 1px solid #ddd; overflow: hidden; white-space: pre; user-select: none; }
+    .gutter .bad { color: #fff; background: var(--bad); }
+    textarea, pre#output { flex: 1; margin: 0; padding: 0.5rem; border: 0; outline: 0; resize: none; font: inherit; white-space: pre; overflow: auto; tab-size: 4; background: #fff; color: #000; min-width: 0; }
+    pre#output { cursor: text; }
+
+    #problems { margin-top: 0.75rem; border: 1px solid var(--line); font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace; max-height: 9rem; overflow: auto; }
+    #problems div { padding: 0.15rem 0.5rem; cursor: pointer; }
+    #problems div:hover { background: var(--soft); }
+    #problems .ok { color: #060; cursor: default; }
+    #problems .ok:hover { background: none; }
+    #problems .bad { color: var(--bad); }
+    .status { margin-top: 0.5rem; font-size: 0.8rem; color: #555; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+    #loading { padding: 2rem; text-align: center; font-family: system-ui, sans-serif; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>funC</h1>
+    <p>One program, any syntax. Edit on the left in any view; the right shows the same tree in another view, or the C89 it compiles to. It all runs here, in WebAssembly.</p>
+    <nav><a href="/">home</a><a href="/projects/func/">about</a><a href="/projects/">projects</a></nav>
+  </header>
+
+  <div class="bar">
+    <label>Example <select id="example"></select></label>
+    <span class="grow"></span>
+    <button id="swap" title="Use the output as the source">⇄ swap</button>
+    <button id="share" title="Copy a link to this program">copy link</button>
+  </div>
+
+  <div id="loading">Loading funC…</div>
+
+  <div class="panes" id="panes" hidden>
+    <section class="pane">
+      <div class="head"><span class="title">Source</span><select id="from" aria-label="Source view"></select></div>
+      <div class="code"><div class="gutter" id="gutter-in"></div><textarea id="input" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off"></textarea></div>
+    </section>
+    <section class="pane">
+      <div class="head"><span class="title">Output</span><select id="to" aria-label="Output view"></select></div>
+      <div class="code"><div class="gutter" id="gutter-out"></div><pre id="output" tabindex="0"></pre></div>
+    </section>
+  </div>
+
+  <div id="problems" hidden></div>
+  <div class="status"><span id="status"></span><span>Comments, macros and types are part of the tree, so they cross views.</span></div>
+
+  <script src="examples.js"></script>
+  <script src="func.js"></script>
+  <script>
+  (async function () {
+    const $ = (id) => document.getElementById(id);
+    const input = $("input"), output = $("output"), from = $("from"), to = $("to"), example = $("example");
+    const gutterIn = $("gutter-in"), gutterOut = $("gutter-out"), problemsBox = $("problems"), status = $("status");
+
+    const func = await FuncLanguage.load("func.wasm");
+    const syntaxes = func.syntaxes();
+    const byName = Object.fromEntries(syntaxes.map((s) => [s.name, s]));
+    // the tree form is "func"; the order of the rest is the order they were registered in
+    const views = syntaxes.filter((s) => s.name !== "func");
+    const label = (s) => `${s.title}${s.extension ? "  (" + s.extension + ")" : ""}`;
+
+    const OUT_CANONICAL = "func", OUT_C = "c-code";
+    const sourceViews = [...views.filter((s) => s.name !== "c"), byName.c, byName.func].filter(Boolean);
+    from.innerHTML = sourceViews.map((s) => `<option value="${s.name}">${s.name === "func" ? "Canonical tree (.func)" : label(s)}</option>`).join("");
+    to.innerHTML =
+      `<optgroup label="Views">` +
+      views.map((s) => `<option value="${s.name}">${label(s)}</option>`).join("") +
+      `</optgroup><optgroup label="Tree and compiled"><option value="${OUT_CANONICAL}">Canonical tree (.func)</option><option value="${OUT_C}">C89 (compiled)</option></optgroup>`;
+    example.innerHTML = `<option value="">—</option>` + FuncExamples.map((e, i) => `<option value="${i}">${e.name}</option>`).join("");
+
+    // ---- state in the address, so a link shares the program ----
+    const encode = (text) => btoa(String.fromCharCode(...new TextEncoder().encode(text))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    const decode = (text) => new TextDecoder().decode(Uint8Array.from(atob(text.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0)));
+    const save = () => {
+      const params = new URLSearchParams({ from: from.value, to: to.value, code: encode(input.value) });
+      history.replaceState(null, "", "#" + params);
+    };
+
+    // ---- converting ----
+    let currentFrom = "odin";
+    const run = (text, source, target) => func.convert(text, source, target === OUT_C ? "c" : target);
+
+    const numbers = (element, count, bad = new Set()) => {
+      let html = "";
+      for (let line = 1; line <= count; line++) html += (bad.has(line) ? `<span class="bad">${line}</span>` : line) + "\n";
+      element.innerHTML = html;
+    };
+
+    let timer;
+    function update() {
+      const started = performance.now();
+      const source = input.value;
+      const target = to.value;
+      const result = run(source, from.value, target);
+      output.textContent = result.text;
+      const errorLines = new Set();
+      const lines = result.problems.map((p) => {
+        const m = /^(\d+):(\d+): (.*)$/.exec(p);
+        if (m) errorLines.add(Number(m[1]));
+        return m ? { line: Number(m[1]), column: Number(m[2]), message: m[3] } : { line: 0, column: 0, message: p };
+      });
+      numbers(gutterIn, source.split("\n").length, errorLines);
+      numbers(gutterOut, result.text ? result.text.split("\n").length : 1);
+      problemsBox.hidden = false;
+      problemsBox.innerHTML = lines.length
+        ? lines.map((p, i) => `<div class="bad" data-line="${p.line}" data-column="${p.column}">${p.line ? p.line + ":" + p.column + "  " : ""}${p.message.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</div>`).join("")
+        : `<div class="ok">${target === OUT_C ? "compiled" : "parsed"} with no problems</div>`;
+      status.textContent = `${source.split("\n").length} lines, ${(performance.now() - started).toFixed(1)} ms`;
+      syncScroll();
+      save();
+    }
+    const later = () => { clearTimeout(timer); timer = setTimeout(update, 80); };
+
+    // switching the source view rewrites the text in the new view, so the program stays the same
+    function changeSource() {
+      const converted = run(input.value, currentFrom, from.value);
+      if (converted.text) input.value = converted.text;
+      currentFrom = from.value;
+      update();
+    }
+
+    function loadExample(index) {
+      example.value = String(index);
+      const text = FuncExamples[index].source.replace(/\\`/g, "`");
+      const converted = from.value === "odin" ? { text } : run(text, "odin", from.value);
+      input.value = converted.text || text;
+      if (!converted.text) { from.value = "odin"; currentFrom = "odin"; }
+      update();
+    }
+
+    // ---- the editor ----
+    const syncScroll = () => {
+      gutterIn.scrollTop = input.scrollTop;
+      gutterOut.scrollTop = output.scrollTop;
+    };
+    input.addEventListener("scroll", syncScroll);
+    output.addEventListener("scroll", syncScroll);
+    input.addEventListener("input", later);
+    input.addEventListener("keydown", (event) => {
+      const { selectionStart: a, selectionEnd: b, value } = input;
+      if (event.key === "Tab") {
+        event.preventDefault();
+        input.setRangeText("    ", a, b, "end");
+        later();
+      } else if (event.key === "Enter") {
+        // keep the indentation of the line above
+        const lineStart = value.lastIndexOf("\n", a - 1) + 1;
+        const indent = /^[ \t]*/.exec(value.slice(lineStart, a))[0];
+        const extra = /[{:(\[]\s*$/.test(value.slice(lineStart, a)) ? "    " : "";
+        event.preventDefault();
+        input.setRangeText("\n" + indent + extra, a, b, "end");
+        later();
+      }
+    });
+    problemsBox.addEventListener("click", (event) => {
+      const row = event.target.closest("div[data-line]");
+      if (!row || row.dataset.line === "0") return;
+      const lines = input.value.split("\n");
+      const line = Number(row.dataset.line) - 1;
+      let offset = 0;
+      for (let i = 0; i < line; i++) offset += lines[i].length + 1;
+      offset += Math.max(Number(row.dataset.column) - 1, 0);
+      input.focus();
+      input.setSelectionRange(offset, offset);
+      input.scrollTop = Math.max(line - 4, 0) * 21;
+    });
+
+    from.addEventListener("change", changeSource);
+    to.addEventListener("change", update);
+    example.addEventListener("change", () => example.value !== "" && loadExample(Number(example.value)));
+    $("swap").addEventListener("click", () => {
+      if (to.value === OUT_C) return;
+      const newSource = to.value, text = output.textContent;
+      to.value = from.value === "func" ? OUT_CANONICAL : from.value;
+      from.value = newSource;
+      currentFrom = newSource;
+      input.value = text;
+      update();
+    });
+    $("share").addEventListener("click", async () => {
+      save();
+      try { await navigator.clipboard.writeText(location.href); $("share").textContent = "copied"; }
+      catch { $("share").textContent = "copy the address bar"; }
+      setTimeout(() => ($("share").textContent = "copy link"), 1500);
+    });
+
+    // ---- start ----
+    const hash = new URLSearchParams(location.hash.slice(1));
+    from.value = byName[hash.get("from")] ? hash.get("from") : "odin";
+    currentFrom = from.value;
+    to.value = [...to.options].some((o) => o.value === hash.get("to")) ? hash.get("to") : "python";
+    $("loading").remove();
+    $("panes").hidden = false;
+    if (hash.get("code")) {
+      try { input.value = decode(hash.get("code")); update(); }
+      catch { loadExample(0); }
+    } else {
+      loadExample(0);
+    }
+  })();
+  </script>
+</body>
+</html>
