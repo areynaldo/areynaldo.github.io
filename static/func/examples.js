@@ -126,4 +126,22 @@ main :: proc() {
     fmt.println(y)
 }`,
 	},
+	{
+		name: "Pipes and methods are just views",
+		source: `package main
+import "core:fmt"
+
+double :: proc(x: int) -> int {
+    return x * 2
+}
+
+add :: proc(a: int, b: int) -> int {
+    return a + b
+}
+
+main :: proc() {
+    a := add(double(add(1, 2)), 3)
+    fmt.println(double(a), a + double(1))
+}`,
+	},
 ];
