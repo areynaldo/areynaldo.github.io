@@ -14,10 +14,12 @@ funC stores a program as a tree, not as text. You read and write it in the synta
 
 ## What the playground shows
 
-- **Ten views of one tree.** Odin, Rust, Go, Python, GDScript, Lua, C, Haskell, Lisp and the canonical tree form. A view is a short `.syntax` file.
+- **Eleven views of one tree.** Odin, Rust, Go, Python, GDScript, Lua, C, Haskell, Lisp, pipes, methods and the canonical tree form. A view is a short `.syntax` file.
+- **Pipes and method calls are only views.** `add(1, 2) |> twice() |> add(3)` and `add(1, 2).twice().add(3)` are the same call as `add(twice(add(1, 2)), 3)`. One line in a syntax file spells it, and nothing in the language knows about either. The tree remembers how you wrote it.
 - **Comments cross views.** Doc comments, notes and trailing comments are part of the tree, so converting to another syntax keeps them.
 - **Hygienic macros.** A `#macro` is a normal procedure that sees the scope it is written in. What it declares can't clash with the caller's, and a backtick (`` `counter ``) reaches the caller's variable on purpose.
-- **Compiles to C89.** The output builds with `-std=c89 -pedantic -Werror`.
+- **Compiles to C89.** The output builds with `-std=c89 -pedantic -Wall -Wextra -Werror`.
+- **Fuzzed.** Damaged programs and damaged syntax files go through the parser, the checker and the C backend, and every program that checks must come out as C a compiler accepts. It has found four compiler bugs so far.
 
 ## Run it yourself
 
