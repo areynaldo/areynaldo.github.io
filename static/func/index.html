@@ -48,14 +48,13 @@
 <body>
   <header>
     <h1>funC</h1>
-    <p>One program, any syntax. Edit on the left in any view; the right shows the same tree in another view, or the C89 it compiles to. It all runs here, in WebAssembly.</p>
+    <p>One program, any syntax. Write it on the left in any syntax; the right shows what it is: the canonical tree, or the C89 it compiles to. Change the syntax on the left and your program is rewritten in it. It all runs here, in WebAssembly.</p>
     <nav><a href="/">home</a><a href="/projects/func/">about</a><a href="/projects/">projects</a></nav>
   </header>
 
   <div class="bar">
     <label>Example <select id="example"></select></label>
     <span class="grow"></span>
-    <button id="swap" title="Use the output as the source">⇄ swap</button>
     <button id="share" title="Copy a link to this program">copy link</button>
   </div>
 
@@ -93,10 +92,8 @@
     const OUT_CANONICAL = "func", OUT_C = "c-code";
     const sourceViews = [...views.filter((s) => s.name !== "c"), byName.c, byName.func].filter(Boolean);
     from.innerHTML = sourceViews.map((s) => `<option value="${s.name}">${s.name === "func" ? "Canonical tree (.func)" : label(s)}</option>`).join("");
-    to.innerHTML =
-      `<optgroup label="Views">` +
-      views.map((s) => `<option value="${s.name}">${label(s)}</option>`).join("") +
-      `</optgroup><optgroup label="Tree and compiled"><option value="${OUT_CANONICAL}">Canonical tree (.func)</option><option value="${OUT_C}">C89 (compiled)</option></optgroup>`;
+    // the right side shows what the program is, not another way of writing it
+    to.innerHTML = `<option value="${OUT_C}">C89 (compiled)</option><option value="${OUT_CANONICAL}">Canonical tree (.func)</option>`;
     example.innerHTML = `<option value="">—</option>` + FuncExamples.map((e, i) => `<option value="${i}">${e.name}</option>`).join("");
 
     // ---- state in the address, so a link shares the program ----
@@ -199,15 +196,6 @@
     from.addEventListener("change", changeSource);
     to.addEventListener("change", update);
     example.addEventListener("change", () => example.value !== "" && loadExample(Number(example.value)));
-    $("swap").addEventListener("click", () => {
-      if (to.value === OUT_C) return;
-      const newSource = to.value, text = output.textContent;
-      to.value = from.value === "func" ? OUT_CANONICAL : from.value;
-      from.value = newSource;
-      currentFrom = newSource;
-      input.value = text;
-      update();
-    });
     $("share").addEventListener("click", async () => {
       save();
       try { await navigator.clipboard.writeText(location.href); $("share").textContent = "copied"; }
@@ -219,7 +207,7 @@
     const hash = new URLSearchParams(location.hash.slice(1));
     from.value = byName[hash.get("from")] ? hash.get("from") : "odin";
     currentFrom = from.value;
-    to.value = [...to.options].some((o) => o.value === hash.get("to")) ? hash.get("to") : "python";
+    to.value = [...to.options].some((o) => o.value === hash.get("to")) ? hash.get("to") : OUT_C;
     $("loading").remove();
     $("panes").hidden = false;
     if (hash.get("code")) {
