@@ -4,13 +4,13 @@ description: "A language that stores programs as trees, so you can read and writ
 date: 2026-12-17
 ---
 
-[Playground](/func/) · {{< source "https://github.com/areynaldo/funC" >}}
+[Playground](/func/editor/) · {{< source "https://github.com/areynaldo/funC" >}}
 
 {{< pitch >}}
 
 funC stores a program as a tree, not as text. You read and write it in the syntax you like, someone else uses a different one, and the program stays the same.
 
-[Try it in your browser](/func/): type in one syntax on the left, see the same program in another syntax (or the C89 it compiles to) on the right. The whole compiler runs in WebAssembly, nothing is sent anywhere.
+[Try it in your browser](/func/editor/): type in one syntax on the left, see the same program in another syntax (or the C89 it compiles to) on the right. The whole compiler runs in WebAssembly, nothing is sent anywhere.
 
 ## What the playground shows
 
