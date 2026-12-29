@@ -28,7 +28,6 @@ Few of the ideas are mine.
 - [Dion Systems](https://dion.systems), Ryan Fleury and Allen Webster: a program is a structure, not text.
 - [Hazel](https://hazel.org), Cyrus Omar and group: typed holes, and editing the structure directly.
 - Jai (Jonathan Blow), Zig (Andrew Kelley), Nim (Andreas Rumpf): macros written in the same language.
-- rxi, Casey Muratori, Mike Acton and Richard Fabian: how the compiler is written.
 - Vim, Bram Moolenaar: the editor keys.
 
 ## Run it yourself
