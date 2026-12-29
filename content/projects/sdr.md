@@ -6,7 +6,6 @@ date: 2025-01-20
 
 [GitHub Repository](https://github.com/areynaldo/sdr)
 
-# SDR Learning Project
 
 A hands-on C-based software-defined radio learning project built around rtl-sdr and raylib. This project explores capturing, demodulating, and visualizing real radio signals from an RTL-SDR USB dongle.
 

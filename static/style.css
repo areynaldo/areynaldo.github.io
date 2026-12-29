@@ -1,27 +1,112 @@
+/* A paper: warm stock, a narrow column set in a serif, a title block like the first page of an article, and hairline rules.
+   Headings are serif too; the sans is kept for navigation and small print. */
+:root {
+  --paper: #f8f4ea;
+  --ink: #1b1a17;
+  --dim: #6d675b;
+  --rule: #cfc8b4;
+  --soft: #f0ebdd;
+  --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: Charter, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+html { background-color: var(--paper); background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .4  0 0 0 0 .33  0 0 0 0 .2  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+
 body {
-  font-family: Georgia, serif;
-  font-size: 16px;
-  line-height: 1.6;
-  max-width: 640px;
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--ink);
+  max-width: 40rem;
   margin: 0 auto;
-  padding: 2rem 1rem;
+  padding: 2.5rem 1.25rem 4rem;
+  font-feature-settings: "kern", "liga", "onum";
+  text-rendering: optimizeLegibility;
 }
 
-p { text-align: justify; }
+/* the running head: small, in sans, over a double rule */
+header nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.5rem;
+  padding-bottom: 0.6rem;
+  margin-bottom: 2.5rem;
+  border-bottom: 3px double var(--rule);
+  font: 0.85rem var(--sans);
+  letter-spacing: 0.06em;
+  text-transform: lowercase;
+}
+header nav a { text-decoration: none; }
+header nav a:hover { text-decoration: none; }
 
-h1, h2, h3 {
-  font-family: system-ui, sans-serif;
-  font-weight: 600;
+p { margin: 0 0 1em; text-align: justify; hyphens: auto; }
+
+/* the title block of an article */
+article > header { text-align: center; margin-bottom: 2rem; }
+main > h1 { text-align: center; }
+h1 { font: 600 2rem/1.2 var(--serif); margin: 0 0 0.6rem; letter-spacing: -0.01em; }
+article > header p { text-align: center; margin: 0.2rem 0; }
+article > header time { font: 0.85rem var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
+.summary {
+  margin: 1.4rem 2rem 0 !important;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  font-style: italic;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: var(--dim);
+  text-align: justify !important;
 }
 
-code, pre { font-family: monospace; font-size: 0.95em; }
-pre { overflow-x: auto; }
+h2, h3, h4 { font-family: var(--serif); line-height: 1.3; margin: 2rem 0 0.5rem; }
+h2 { font-size: 1.35rem; font-weight: 700; }
+h3 { font-size: 1.1rem; font-weight: 700; font-style: italic; }
+h4 { font-size: 1rem; font-weight: 600; font-variant: small-caps; letter-spacing: 0.04em; }
 
-a { color: inherit; }
-a:hover { color: white; background: black; }
+a { color: inherit; text-decoration: underline; text-decoration-color: var(--rule); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { color: var(--paper); background: var(--ink); text-decoration-color: var(--ink); }
 
-td {
-  border: 1px solid black;
-  text-align: center;
-  padding: 0 0.5em;
+ul, ol { padding-left: 1.4rem; margin: 0 0 1em; }
+li { margin: 0.2rem 0; }
+
+/* listings read like a table of contents: the title, then the date at the right margin */
+main > ul { list-style: none; padding: 0; }
+main > ul > li { display: flex; align-items: baseline; gap: 0.75rem; padding: 0.3rem 0; border-bottom: 1px dotted var(--rule); }
+main > ul > li time { margin-left: auto; font: 0.8rem var(--sans); color: var(--dim); white-space: nowrap; }
+
+blockquote { margin: 1.2rem 0; padding: 0 0 0 1.2rem; border-left: 2px solid var(--rule); color: var(--dim); font-style: italic; }
+
+code, pre { font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace; font-size: 0.85em; }
+code { background: var(--soft); padding: 0.05em 0.3em; }
+pre { overflow-x: auto; background: var(--soft); border: 1px solid var(--rule); padding: 0.8rem 1rem; line-height: 1.5; margin: 1.2rem 0; }
+pre code { background: none; padding: 0; }
+
+/* tables as a paper sets them: rules above, below and under the head, none between cells */
+table { border-collapse: collapse; margin: 1.2rem auto; font-size: 0.95rem; }
+th, td { padding: 0.25rem 0.8rem; text-align: left; }
+thead tr, tr:first-child { border-top: 2px solid var(--ink); }
+thead tr:last-child, th { border-bottom: 1px solid var(--ink); }
+tbody tr:last-child, table tr:last-child { border-bottom: 2px solid var(--ink); }
+th { font: 600 0.85rem var(--sans); }
+
+img { max-width: 100%; height: auto; }
+figure { margin: 1.5rem 0; text-align: center; }
+figcaption { font-size: 0.9rem; color: var(--dim); font-style: italic; }
+
+hr { border: 0; border-top: 1px solid var(--rule); margin: 2.5rem auto 1rem; width: 40%; }
+footer { text-align: center; font: 0.8rem var(--sans); color: var(--dim); }
+footer p { text-align: center; margin: 0.2rem 0; }
+
+@media (max-width: 560px) {
+  body { font-size: 1rem; padding-top: 1.5rem; }
+  h1 { font-size: 1.6rem; }
+  .summary { margin-left: 0 !important; margin-right: 0 !important; }
+  p { text-align: left; }
+}
+
+@media print {
+  html, body { background: #fff; }
+  header nav, footer { display: none; }
 }

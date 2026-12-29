@@ -7,7 +7,8 @@
   <meta name="description" content="funC stores a program as a tree. Write it in one syntax, read it in another, or compile it to C89. Runs in your browser.">
   <link rel="canonical" href="https://areynaldo.com/func/">
   <style>
-    :root { --line: #000; --soft: #f4f4f4; --bad: #b00020; }
+    :root { --line: #141414; --soft: #f1ecdf; --bad: #b00020; --paper: #f8f4ea; --sheet: #fffdf8; }
+    html { background: var(--paper); }
     * { box-sizing: border-box; }
     body { font-family: Georgia, serif; font-size: 16px; line-height: 1.5; margin: 0; padding: 1rem; }
     h1, label, select, button, nav, .status { font-family: system-ui, sans-serif; }
@@ -20,7 +21,7 @@
 
     .bar { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; margin-bottom: 0.5rem; font-size: 0.9rem; }
     .bar .grow { flex: 1; }
-    select, button { font-size: 0.9rem; padding: 0.15rem 0.4rem; border: 1px solid var(--line); background: #fff; color: #000; border-radius: 0; }
+    select, button { font-size: 0.9rem; padding: 0.15rem 0.4rem; border: 1px solid var(--line); background: var(--sheet); color: #141414; border-radius: 0; }
     button { cursor: pointer; }
     button:hover { background: #000; color: #fff; }
 
@@ -32,7 +33,7 @@
     .code { display: flex; height: min(62vh, 34rem); min-height: 16rem; overflow: hidden; font: 14px/1.5 ui-monospace, Menlo, Consolas, monospace; }
     .gutter { flex: none; min-width: 3em; padding: 0.5rem 0.5rem 0.5rem 0.25rem; text-align: right; color: #888; background: var(--soft); border-right: 1px solid #ddd; overflow: hidden; white-space: pre; user-select: none; }
     .gutter .bad { color: #fff; background: var(--bad); }
-    textarea, pre#output { flex: 1; margin: 0; padding: 0.5rem; border: 0; outline: 0; resize: none; font: inherit; white-space: pre; overflow: auto; tab-size: 4; background: #fff; color: #000; min-width: 0; }
+    textarea, pre#output { flex: 1; margin: 0; padding: 0.5rem; border: 0; outline: 0; resize: none; font: inherit; white-space: pre; overflow: auto; tab-size: 4; background: var(--sheet); color: #141414; min-width: 0; }
     pre#output { cursor: text; }
 
     #problems { margin-top: 0.75rem; border: 1px solid var(--line); font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace; max-height: 9rem; overflow: auto; }

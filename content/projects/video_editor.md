@@ -6,7 +6,6 @@ date: 2026-12-17
 
 [GitHub Repository](https://github.com/areynaldo/video_editor)
 
-# Video Editor
 
 A small video editor for music videos. It cuts clips to the beat of a song. It is written in Odin with Dear ImGui, and uses ffmpeg to decode and export.
 

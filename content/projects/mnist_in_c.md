@@ -6,7 +6,6 @@ date: 2026-02-08
 
 [GitHub Repository](https://github.com/areynaldo/mnist_in_c)
 
-# MNIST in C
 
 A minimal MNIST neural network implementation in C with minimal dependencies.
 
