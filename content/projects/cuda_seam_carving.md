@@ -4,7 +4,7 @@ description: "Content-aware image resizing with CUDA-accelerated seam carving."
 date: 2025-01-15
 ---
 
-[GitHub Repository](https://github.com/areynaldo/cuda-seam-carving)
+{{< source "https://github.com/areynaldo/cuda-seam-carving" >}}
 
 
 Content-aware image resizing in CUDA. Seam carving shrinks an image by repeatedly removing vertical *seams*, connected top-to-bottom paths of low-energy pixels, so flat regions disappear before important detail does.

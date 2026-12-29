@@ -4,7 +4,7 @@ description: "A minimal MNIST neural network implementation in C."
 date: 2026-02-08
 ---
 
-[GitHub Repository](https://github.com/areynaldo/mnist_in_c)
+{{< source "https://github.com/areynaldo/mnist_in_c" >}}
 
 
 A minimal MNIST neural network implementation in C with minimal dependencies.

@@ -4,7 +4,7 @@ description: "A small music-video editor that cuts clips to the beat of a song. 
 date: 2026-12-17
 ---
 
-[GitHub Repository](https://github.com/areynaldo/video_editor)
+{{< source "https://github.com/areynaldo/video_editor" >}}
 
 
 A small video editor for music videos. It cuts clips to the beat of a song. It is written in Odin with Dear ImGui, and uses ffmpeg to decode and export.

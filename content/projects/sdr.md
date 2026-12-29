@@ -4,7 +4,7 @@ description: "Software-defined radio receiver with FM demodulation and live spec
 date: 2025-01-20
 ---
 
-[GitHub Repository](https://github.com/areynaldo/sdr)
+{{< source "https://github.com/areynaldo/sdr" >}}
 
 
 A hands-on C-based software-defined radio learning project built around rtl-sdr and raylib. This project explores capturing, demodulating, and visualizing real radio signals from an RTL-SDR USB dongle.

@@ -68,6 +68,9 @@ h4 { font-size: 1rem; font-weight: 600; font-variant: small-caps; letter-spacing
 a { color: inherit; text-decoration: underline; text-decoration-color: var(--rule); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 a:hover { color: var(--paper); background: var(--ink); text-decoration-color: var(--ink); }
 
+a.source { display: inline-flex; align-items: center; gap: 0.35em; }
+a.source svg { flex: none; }
+
 ul, ol { padding-left: 1.4rem; margin: 0 0 1em; }
 li { margin: 0.2rem 0; }
 
