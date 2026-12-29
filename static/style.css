@@ -96,6 +96,9 @@ th { font: 600 0.85rem var(--sans); }
 
 img { max-width: 100%; height: auto; }
 figure { margin: 1.5rem 0; text-align: center; }
+figure.paper-figure { border-top: 1px solid var(--rule, #c9c3a8); border-bottom: 1px solid var(--rule, #c9c3a8); padding: 0.8rem 0 0.6rem; }
+figure.paper-figure figcaption { text-align: left; margin-top: 0.5rem; }
+figure.paper-figure figcaption b { font-style: normal; }
 figcaption { font-size: 0.9rem; color: var(--dim); font-style: italic; }
 
 hr { border: 0; border-top: 1px solid var(--rule); margin: 2.5rem auto 1rem; width: 40%; }

@@ -6,6 +6,7 @@ date: 2026-12-17
 
 [Playground](/func/) · {{< source "https://github.com/areynaldo/funC" >}}
 
+{{< pitch >}}
 
 funC stores a program as a tree, not as text. You read and write it in the syntax you like, someone else uses a different one, and the program stays the same.
 
