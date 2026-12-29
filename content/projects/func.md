@@ -22,13 +22,12 @@ funC stores a program as a tree, not as text. You read and write it in the synta
 
 ## Credits
 
-Few of the ideas are mine.
-
-- [Odin](https://odin-lang.org), Ginger Bill: the shape of the language, and its checker (generic structs, the implicit context and import aliases were studied from its source).
-- [Dion Systems](https://dion.systems), Ryan Fleury and Allen Webster: a program is a structure, not text.
-- [Hazel](https://hazel.org), Cyrus Omar and group: typed holes, and editing the structure directly.
-- Jai (Jonathan Blow), Zig (Andrew Kelley), Nim (Andreas Rumpf): macros written in the same language.
-- Vim, Bram Moolenaar: the editor keys.
+- [Odin](https://odin-lang.org) (Ginger Bill): the language and its checker.
+- [Dion Systems](https://dion.systems) (Ryan Fleury, Allen Webster): a program is a structure, not text.
+- [Hazel](https://hazel.org) (Cyrus Omar and the Hazel group): typed holes.
+- Jai (Jonathan Blow), Zig (Andrew Kelley), Nim (Andreas Rumpf): macros in the same language.
+- Vim (Bram Moolenaar): the editor keys.
+- [dagre](https://github.com/dagrejs/dagre) (Chris Pettitt), [panzoom](https://github.com/anvaka/panzoom) (Andrei Kashcha): the diagram.
 
 ## Run it yourself
 
