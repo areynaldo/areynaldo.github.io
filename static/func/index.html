@@ -55,6 +55,7 @@
   <div class="bar">
     <label>Example <select id="example"></select></label>
     <span class="grow"></span>
+    <a id="tree-link" href="editor/" title="the same program as a tree, blocks or a diagram">edit as a tree →</a>
     <button id="share" title="Copy a link to this program">copy link</button>
   </div>
 
@@ -102,6 +103,7 @@
     const save = () => {
       const params = new URLSearchParams({ from: from.value, to: to.value, code: encode(input.value) });
       history.replaceState(null, "", "#" + params);
+      document.getElementById("tree-link").href = "editor/#" + new URLSearchParams({ from: from.value, code: params.get("code") });
     };
 
     // ---- converting ----
