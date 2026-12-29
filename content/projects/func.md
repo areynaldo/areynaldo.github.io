@@ -21,13 +21,16 @@ funC stores a program as a tree, not as text. You read and write it in the synta
 - **Compiles to C89.** The output builds with `-std=c89 -pedantic -Wall -Wextra -Werror`.
 - **Fuzzed.** Damaged programs and damaged syntax files go through the parser, the checker and the C backend, and every program that checks must come out as C a compiler accepts. It has found four compiler bugs so far.
 
-## Where it comes from
+## Credits
 
-- [Odin](https://odin-lang.org): the shape of the language, and its checker (generic structs, the implicit context, import aliases were studied from its own source).
-- [Dion Systems](https://dion.systems): a program is a structure, not text.
-- [Hazel](https://hazel.org): holes, and editing the structure directly.
-- Jai, Zig and Nim: macros written in the same language.
-- rxi, Handmade and data-oriented design: how the compiler is written.
+Few of the ideas are mine.
+
+- [Odin](https://odin-lang.org), Ginger Bill: the shape of the language, and its checker (generic structs, the implicit context and import aliases were studied from its source).
+- [Dion Systems](https://dion.systems), Ryan Fleury and Allen Webster: a program is a structure, not text.
+- [Hazel](https://hazel.org), Cyrus Omar and group: typed holes, and editing the structure directly.
+- Jai (Jonathan Blow), Zig (Andrew Kelley), Nim (Andreas Rumpf): macros written in the same language.
+- rxi, Casey Muratori, Mike Acton and Richard Fabian: how the compiler is written.
+- Vim, Bram Moolenaar: the editor keys.
 
 ## Run it yourself
 
