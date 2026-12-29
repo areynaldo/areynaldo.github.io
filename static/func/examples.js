@@ -144,4 +144,26 @@ main :: proc() {
     fmt.println(twice(a), a + twice(1))
 }`,
 	},
+	{
+		name: "A table, from metadata",
+		source: `package main
+import "core:fmt"
+
+Point :: struct {
+    x: int,
+    y: int,
+}
+
+main :: proc() {
+    // #view is metadata: an editor shows what follows as a table (see the Outline). The program is the same without it.
+    #view("table", "Waypoints") waypoints := []Point{Point{x = 1, y = 2}, Point{x = 4, y = 6}, Point{x = 9, y = 1}}
+    total := 0
+    for p in waypoints {
+        total += p.x + p.y
+    }
+    for i in 0 ..< 3 {
+        fmt.println(i * total)
+    }
+}`,
+	},
 ];
