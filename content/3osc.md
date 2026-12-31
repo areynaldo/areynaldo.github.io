@@ -5,3 +5,5 @@ layout: "guesser"
 _build:
   list: never
 ---
+
+{{< source "https://github.com/areynaldo/3osc_predictor" >}}

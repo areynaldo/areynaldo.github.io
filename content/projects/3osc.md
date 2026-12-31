@@ -4,7 +4,7 @@ description: "A tiny synth, and a small neural net that listens to it and guesse
 date: 2026-12-31
 ---
 
-[Try it in your browser](/3osc/)
+[Try it in your browser](/3osc/) · {{< source "https://github.com/areynaldo/3osc_predictor" >}}
 
 I wrote a small synth with 3 oscillators, a resonant filter and two envelopes. Then I trained a model to do the reverse: hear one note and say which settings made it.
 

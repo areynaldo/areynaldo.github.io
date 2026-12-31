@@ -5,6 +5,7 @@
     <p class="summary">A small neural net listens to a synth note and guesses the knobs. Everything runs in your browser.</p>
   </header>
   <section class="guesser">
+    {{ .Content }}
     <p class="controls"><button id="new" disabled>New random sound</button> <span id="status">loading (about 11 MB)…</span></p>
     <h3>Target</h3>
     <canvas id="specT"></canvas>
