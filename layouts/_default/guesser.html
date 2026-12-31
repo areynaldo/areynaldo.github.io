@@ -1,0 +1,34 @@
+{{ define "main" }}
+<article>
+  <header>
+    <h1>{{ .Title }}</h1>
+    <p class="summary">A small neural net listens to a synth note and guesses the knobs. Everything runs in your browser.</p>
+  </header>
+  <section class="guesser">
+    <p class="controls"><button id="new" disabled>New random sound</button> <span id="status">loading (about 11 MB)…</span></p>
+    <h3>Target</h3>
+    <canvas id="specT"></canvas>
+    <p><button id="playT" disabled>▶ play target</button></p>
+    <h3>The guess</h3>
+    <canvas id="specG"></canvas>
+    <p><button id="playG" disabled>▶ play guess</button></p>
+    <table id="knobs"></table>
+    <p><a href="/projects/3osc/">How it works</a></p>
+  </section>
+</article>
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/ort.wasm.min.js"></script>
+<script type="module" src="/3osc/app.js"></script>
+{{ end }}
+
+{{ define "head" }}
+<style>
+  .guesser button { font: 0.85rem var(--sans); letter-spacing: 0.04em; color: var(--ink); background: var(--soft); border: 1px solid var(--rule); padding: 0.4rem 0.9rem; margin-right: 0.5rem; cursor: pointer; }
+  .guesser button:hover:enabled { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+  .guesser button:disabled { color: var(--dim); cursor: default; }
+  .guesser #status { font: 0.8rem var(--sans); color: var(--dim); }
+  .guesser p { text-align: left; }
+  .guesser canvas { display: block; width: 100%; height: 130px; border: 1px solid var(--rule); margin-bottom: 0.6rem; image-rendering: pixelated; }
+  .guesser table { width: 100%; font-variant-numeric: tabular-nums lining-nums; }
+  .guesser .bad { color: #9b2c1f; font-style: italic; }
+</style>
+{{ end }}

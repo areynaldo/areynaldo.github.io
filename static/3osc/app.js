@@ -1,47 +1,19 @@
-<!doctype html>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>3osc guesser</title>
-<style>
-  body { font: 16px/1.5 system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; }
-  button { font: inherit; padding: .4rem .9rem; margin: 0 .4rem .4rem 0; cursor: pointer; }
-  button:disabled { cursor: default; }
-  canvas { width: 100%; height: 130px; image-rendering: pixelated; background: #000; }
-  table { border-collapse: collapse; width: 100%; font-size: .9rem; font-variant-numeric: tabular-nums; }
-  td, th { text-align: left; padding: .15rem .5rem; border-bottom: 1px solid #ccc; }
-  .bad { color: #c0392b; }
-  @media (prefers-color-scheme: dark) { body { background: #111; color: #ddd; } a { color: #8ab4f8; } td, th { border-color: #333; } }
-</style>
-
-<h1>3osc guesser</h1>
-<p>A small neural net listens to a synth note and guesses the knobs. Everything runs in your browser.</p>
-<p><button id="new" disabled>New random sound</button> <span id="status">loading (about 11 MB)…</span></p>
-
-<h3>Target</h3>
-<p><button id="playT" disabled>▶ play target</button></p>
-<canvas id="specT"></canvas>
-<h3>The guess</h3>
-<p><button id="playG" disabled>▶ play guess</button></p>
-<canvas id="specG"></canvas>
-<table id="knobs"></table>
-<p><a href="/projects/3osc/">How it works</a></p>
-
-<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/ort.wasm.min.js"></script>
-<script type="module">
-import createDsp from "./dsp.js";
+import createDsp from "./dsp.js";  // built by web/build.sh
 import { SR, FRAMES, MELS, WAVES, GLOBAL, randomPatch, makeDsp, guess } from "./synth.js";
 
 const $ = id => document.getElementById(id);
 let dsp, session, ctx, playing;
 const sounds = {};
 
+// ink on paper: louder is darker
 function draw(canvas, mel) {
   canvas.width = FRAMES; canvas.height = MELS;
   const g = canvas.getContext("2d"), img = g.createImageData(FRAMES, MELS);
+  const paper = [240, 235, 221], ink = [27, 26, 23];
   for (let m = 0; m < MELS; m++)
     for (let t = 0; t < FRAMES; t++) {
-      const v = (mel[m * FRAMES + t] + 1) / 2, i = 4 * ((MELS - 1 - m) * FRAMES + t);
-      img.data.set([255 * Math.min(1, 1.6 * v), 255 * v * v, 255 * Math.max(0, .9 * v - v * v), 255], i);
+      const v = ((mel[m * FRAMES + t] + 1) / 2) ** 3, i = 4 * ((MELS - 1 - m) * FRAMES + t);
+      img.data.set([...paper.map((c, k) => c + v * (ink[k] - c)), 255], i);
     }
   g.putImageData(img, 0, 0);
 }
@@ -99,7 +71,7 @@ try {
   ort.env.wasm.numThreads = 1;
   [dsp, session] = await Promise.all([
     createDsp().then(makeDsp),
-    ort.InferenceSession.create("./model.onnx"),
+    ort.InferenceSession.create(new URL("model.onnx", import.meta.url).href),
   ]);
   $("new").onclick = next;
   $("playT").onclick = () => play(sounds.T);
@@ -108,4 +80,3 @@ try {
 } catch (e) {
   $("status").textContent = `could not run: ${e.message ?? e}`;
 }
-</script>
